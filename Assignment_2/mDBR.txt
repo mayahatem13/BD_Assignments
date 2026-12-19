@@ -1,0 +1,123 @@
+﻿Total documents:
+1401
+
+Query 1: Indexing
+type_1_genre_1
+[
+  {
+    name: 'Santa Clara',
+    genre: 'Drama',
+    imdb_rating: '6.2/10'
+  },
+  {
+    name: 'Family Pictures',
+    genre: 'Drama',
+    imdb_rating: '6.2/10'
+  },
+  {
+    name: 'Cherry (A Stephanie James Film)',
+    genre: 'Drama',
+    imdb_rating: ''
+  },
+  {
+    name: 'Tin Soldiers',
+    genre: 'Drama',
+    imdb_rating: ''
+  },
+  {
+    name: 'Lifeline',
+    genre: 'Drama',
+    imdb_rating: '8.6/10'
+  },
+  {
+    name: 'Adeus ├Ç Carne',
+    genre: 'Drama',
+    imdb_rating: '8.3/10'
+  },
+  {
+    name: 'The Alamo',
+    genre: 'Drama',
+    imdb_rating: '6/10'
+  },
+  {
+    name: 'Love Sick',
+    genre: 'Drama',
+    imdb_rating: '6.6/10'
+  },
+  {
+    name: 'Captain Carey, U.S.A.',
+    genre: 'Drama',
+    imdb_rating: '6.1/10'
+  },
+  {
+    name: 'Child Bride of Short Creek',
+    genre: 'Drama',
+    imdb_rating: '6.5/10'
+  }
+]
+
+Query 2: Logical Operations
+[
+  {
+    name: 'GTV Comedy',
+    genre: 'Comedy',
+    imdb_rating: '8.2/10'
+  },
+  {
+    name: 'Alonzo Bodden: Heavy Lightweight',
+    genre: 'Comedy',
+    imdb_rating: '6.4/10'
+  },
+  {
+    name: 'Kippy!',
+    genre: 'Comedy',
+    imdb_rating: ''
+  },
+  {
+    name: 'Kroll Show',
+    genre: 'Comedy',
+    imdb_rating: '6.8/10'
+  },
+  {
+    name: 'The President Show',
+    genre: 'Comedy',
+    imdb_rating: '6/10'
+  },
+  {
+    name: 'The Flowers',
+    genre: 'Comedy',
+    imdb_rating: '8.8/10'
+  },
+  {
+    name: 'This Is P',
+    genre: 'Comedy',
+    imdb_rating: ''
+  },
+  {
+    name: 'Dick Hopper: Private Eye',
+    genre: 'Comedy',
+    imdb_rating: '7.1/10'
+  },
+  {
+    name: 'The Long Song',
+    genre: 'Drama',
+    imdb_rating: '7.2/10'
+  },
+  {
+    name: 'Streets of Laredo',
+    genre: 'Drama',
+    imdb_rating: '7.3/10'
+  }
+]
+
+Query 3: Bonus
+[
+  {
+    _id: 'TV Show',
+    total: 169
+  },
+  {
+    _id: 'Movie',
+    total: 1232
+  }
+]

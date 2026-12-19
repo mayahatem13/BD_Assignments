@@ -1,0 +1,54 @@
+
+db = db.getSiblingDB("moviesDB");
+
+// Verify the number of imported documents
+print("Total documents:");
+print(db.moviesColl.countDocuments({}));
+
+// Query 1: Indexing
+print("\nQuery 1: Indexing");
+
+printjson(
+    db.moviesColl.createIndex({ type: 1, genre: 1 })
+);
+
+printjson(
+    db.moviesColl.find(
+        { type: "Movie", genre: "Drama" },
+        { _id: 0, name: 1, genre: 1, imdb_rating: 1 }
+    ).hint({ type: 1, genre: 1 }).limit(10).toArray()
+);
+
+// Query 2: Logical Operations
+print("\nQuery 2: Logical Operations");
+
+printjson(
+    db.moviesColl.find(
+        {
+            $and: [
+                { type: "TV Show" },
+                {
+                    $or: [
+                        { genre: "Comedy" },
+                        { genre: "Drama" }
+                    ]
+                }
+            ]
+        },
+        { _id: 0, name: 1, genre: 1, imdb_rating: 1 }
+    ).toArray()
+);
+
+// Query 3: Bonus
+print("\nQuery 3: Bonus");
+
+printjson(
+    db.moviesColl.aggregate([
+        {
+            $group: {
+                _id: "$type",
+                total: { $sum: 1 }
+            }
+        }
+    ]).toArray()
+);
