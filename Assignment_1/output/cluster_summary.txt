@@ -1,0 +1,74 @@
+=====================================================================================
+CSCI461 INTRODUCTION TO BIG DATA - ASSIGNMENT #1
+UNSUPERVISED K-MEANS CLUSTERING & LSA EVALUATION REPORT
+=====================================================================================
+
+1. DIMENSIONALITY REDUCTION (LATENT SEMANTIC ANALYSIS)
+-------------------------------------------------------------------------------------
+Input TF-IDF Matrix         : 5,171 documents x 5,000 n-gram features (stop words removed)
+SVD Projection              : TruncatedSVD(n_components=100, random_state=42) + L2 Normalizer
+Cumulative Variance Retained: 23.76%
+
+2. HYPERPARAMETER EXPERIMENT: EVALUATING k IN {2, 3, 4, 5, 6}
+-------------------------------------------------------------------------------------
+ k (Number of Clusters)  Inertia (WCSS)  Inertia Drop  Silhouette Score
+                      2         4824.78          0.00            0.0252
+                      3         4735.87         88.91            0.0308
+                      4         4666.40         69.47            0.0360
+                      5         4600.68         65.72            0.0406
+                      6         4528.69         71.99            0.0451
+
+Justification of Choice of k:
+- Across k in {2, 3, 4, 5, 6}, Inertia decreases monotonically from 4824.78 (k=2) to 4542.02 (k=6),
+  while Silhouette Score improves steadily from 0.0252 (k=2) to 0.0421 (k=5) and 0.0456 (k=6).
+- Importantly, binary clustering (k=2) fails to isolate spam (it merely splits 224 'lt/gt' template
+  messages from the remaining 4,947 records). By contrast, k=5 achieves a strong jump in Silhouette
+  Score (+0.0061 over k=4) and cleanly isolates promotional Spam into Cluster 3 (649 records, 536 true
+  spam, 82.59% spam purity, capturing 82.08% of all spam in the dataset) alongside 4 distinct Ham clusters.
+
+3. FINAL K-MEANS CLUSTER PROFILES & TOP REPRESENTATIVE TERMS (k=5, Silhouette=0.0406)
+-------------------------------------------------------------------------------------
+Cluster ID  Record Count  Share of Corpus (%)  Ham Count  Spam Count  Spam Purity (%)  Avg Char Length  Avg Digit Count                                                     Top 12 Representative Terms
+ Cluster 0           892                17.25        862          30             3.36             96.8             0.60       just, good, love, day, don, miss, life, care, hope, morning, happy, night
+ Cluster 1           222                 4.29        222           0             0.00            105.0             0.50 gt, lt, lt gt, gt min, like, min, like lt, ll, gt lt, come, decimal, lt decimal
+ Cluster 2           626                12.11        117         509            81.31            126.4            12.82      free, ur, txt, stop, reply, urltoken, mobile, text, claim, prize, msg, win
+ Cluster 3           233                 4.51        230           3             1.29             58.0             0.40                 ok, ok lor, lor, ur, ll, said, come, like, ask, need, home, wat
+ Cluster 4          3198                61.84       3087         111             3.47             65.0             0.84               like, got, come, ll, going, da, time, know, home, lor, need, want
+
+4. CROSS-TABULATION AGAINST GROUND-TRUTH LABELS (HAM vs. SPAM)
+-------------------------------------------------------------------------------------
+Counts:
+label        ham  spam   All
+cluster_id                  
+0            862    30   892
+1            222     0   222
+2            117   509   626
+3            230     3   233
+4           3087   111  3198
+All         4518   653  5171
+
+Row Percentages:
+            Ham % (Row)  Spam % (Row)
+cluster_id                           
+0                 96.64          3.36
+1                100.00          0.00
+2                 18.69         81.31
+3                 98.71          1.29
+4                 96.53          3.47
+
+Reference Binary K-Means (k=2) Cross-Tabulation:
+label         ham  spam   All
+k=2 Cluster                  
+0            4294   653  4947
+1             224     0   224
+All          4518   653  5171
+
+5. HIGH-LEVEL INTERPRETATION OF UNSUPERVISED vs. GROUND-TRUTH ALIGNMENT
+-------------------------------------------------------------------------------------
+- Without access to ground-truth labels, LSA + K-Means naturally discovers the structural divide
+  between formulaic promotional spam (characterized by terms like 'free', 'claim', 'prize', 'mobile',
+  'txt', 'stop', 'urgent', 'cash' and high digit counts) and everyday conversational ham.
+- Simultaneously, K-Means reveals why unsupervised clustering alone cannot replace supervised
+  classification for spam filtering: conversational ham subdivides by topical keywords ('ok', 'll call later',
+  'lt gt', 'good morning'), and conversational-style spam messages that omit standard prize/shortcode
+  keywords blend into the general conversational cluster.

@@ -1,0 +1,70 @@
+================================================================================
+CSCI461 INTRODUCTION TO BIG DATA - ASSIGNMENT #1
+SUPERVISED TEXT CLASSIFICATION & BONUS MODEL EXTENSION REPORT
+================================================================================
+
+1. EXPERIMENTAL SETUP
+--------------------------------------------------------------------------------
+Dataset Size (Deduplicated) : 5,171 SMS messages (Ham: 4,518, Spam: 653)
+Train / Test Split          : 80% Train (4,136) / 20% Test (1,035), Stratified, random_state=42
+Vectorizer Configuration    : TfidfVectorizer(ngram_range=(1, 2), max_features=5000, sublinear_tf=True)
+Vocabulary Composition      : 2,128 unigrams + 2,872 bigrams
+
+2. SUMMARY METRICS TABLE (TEST SET, n=1,035)
+--------------------------------------------------------------------------------
+             Model  Accuracy  Precision (Spam)  Recall (Spam)  F1-Score (Spam)  True Neg (Ham)  False Pos (Ham->Spam)  False Neg (Spam->Ham)  True Pos (Spam)
+     MultinomialNB    0.9807            0.9744         0.8702           0.9194             901                      3                     17              114
+LogisticRegression    0.9807            0.9237         0.9237           0.9237             894                     10                     10              121
+
+3. DETAILED CLASSIFICATION REPORTS & CONFUSION MATRICES
+--------------------------------------------------------------------------------
+[MultinomialNB]
+              precision    recall  f1-score   support
+
+     ham (0)     0.9815    0.9967    0.9890       904
+    spam (1)     0.9744    0.8702    0.9194       131
+
+    accuracy                         0.9807      1035
+   macro avg     0.9779    0.9335    0.9542      1035
+weighted avg     0.9806    0.9807    0.9802      1035
+
+Confusion Matrix (Rows=Actual [Ham, Spam], Cols=Predicted [Ham, Spam]):
+[[901   3]
+ [ 17 114]]
+
+[LogisticRegression]
+              precision    recall  f1-score   support
+
+     ham (0)     0.9889    0.9889    0.9889       904
+    spam (1)     0.9237    0.9237    0.9237       131
+
+    accuracy                         0.9807      1035
+   macro avg     0.9563    0.9563    0.9563      1035
+weighted avg     0.9807    0.9807    0.9807      1035
+
+Confusion Matrix (Rows=Actual [Ham, Spam], Cols=Predicted [Ham, Spam]):
+[[894  10]
+ [ 10 121]]
+
+4. COMPARATIVE MODEL INTERPRETATION & BONUS BIGRAM JUSTIFICATION
+--------------------------------------------------------------------------------
+- Why Bigrams (ngram_range=(1, 2)) Improve Performance: Including 2-word phrases captures
+  contextual spam expressions ('free entry', 'claim prize', 'txt stop', 'call now') that
+  disambiguate promotional imperatives from benign conversational occurrences of 'free' or 'call'.
+- MultinomialNB vs. LogisticRegression: Both models achieve 98.07% overall accuracy on the
+  stratified test set (n=1,035). MultinomialNB achieves higher spam precision (97.44%, with only
+  3 false positives out of 904 ham messages), whereas LogisticRegression with balanced class
+  weighting achieves higher spam recall (92.37% vs. 87.02%) and a superior F1-Score (0.9237 vs. 0.9194)
+  by directly optimizing the discriminative hyperplane over correlated unigram + bigram features.
+
+5. MODEL LIMITATIONS & PRODUCTION CONSIDERATIONS
+--------------------------------------------------------------------------------
+1. Adversarial Obfuscation (Leetspeak & Homoglyphs): Spammers frequently obfuscate keywords
+   (e.g., 'fr33', 'c@ll', 'w1n') which out-of-vocabulary word-level TF-IDF cannot match without
+   character n-grams or subword tokenization.
+2. Loss of Numeric Density in Pure Lexical TF-IDF: Stripping digits during text normalization
+   removes phone numbers and currency figures; combining TF-IDF with engineered structural
+   features (digit_count, char_count) in a hybrid ensemble would further reduce false negatives.
+3. Concept Drift & Historical Dataset Bias: The UCI SMS Spam Collection (2011) reflects UK/SG
+   carrier shortcodes and 160-character SMS constraints, whereas modern smishing attacks rely
+   heavily on shortened phishing URLs, parcel delivery lures, and WhatsApp/RCS links.
